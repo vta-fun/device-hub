@@ -8,6 +8,47 @@ use gpui_kit::*;
 use std::sync::Arc;
 
 impl Shell {
+    fn pick_wallpaper(&mut self, cx: &mut Context<Self>) {
+        if self.wallpaper_picking {
+            return;
+        }
+        self.wallpaper_picking = true;
+        cx.notify();
+
+        // The native dialog must leave the GPUI event loop free to handle window messages.
+        let selection = cx.prompt_for_paths(PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: false,
+            prompt: Some("壁紙画像を選択（PNG / JPEG）".into()),
+        });
+        cx.spawn(async move |this: WeakEntity<Shell>, cx: &mut AsyncApp| {
+            let result = match selection.await {
+                Ok(Ok(Some(paths))) => match paths.into_iter().next() {
+                    Some(path) => cx.background_executor().spawn(async move {
+                        crate::wallpaper::prepare_custom(&path).map(Some)
+                    }).await,
+                    None => Ok(None),
+                },
+                Ok(Ok(None)) => Ok(None),
+                Ok(Err(error)) => Err(error.to_string()),
+                Err(error) => Err(error.to_string()),
+            };
+            let _ = this.update(cx, |this, cx| {
+                this.wallpaper_picking = false;
+                match result {
+                    Ok(Some(path)) => {
+                        this.prefs.wallpaper = Some(path);
+                        this.prefs.save();
+                    }
+                    Ok(None) => {}
+                    Err(error) => this.toast(format!("壁紙を変更できません: {error}"), true, cx),
+                }
+                cx.notify();
+            });
+        }).detach();
+    }
+
     pub fn page_settings(
         &mut self,
         _window: &mut Window,
@@ -144,22 +185,13 @@ impl Shell {
                         .gap(px(6.))
                         .child(ui::button(
                             "wall-pick",
-                            "画像を選ぶ",
+                            if self.wallpaper_picking { "処理中…" } else { "画像を選ぶ" },
                             Some("image"),
                             Btn::Glass,
                             cx,
-                            |this, _, cx| {
-                                if let Some(f) = rfd::FileDialog::new()
-                                    .add_filter("画像", &["png", "jpg", "jpeg"])
-                                    .pick_file()
-                                {
-                                    this.prefs.wallpaper = Some(f.display().to_string());
-                                    this.prefs.save();
-                                    cx.notify();
-                                }
-                            },
+                            |this, _, cx| this.pick_wallpaper(cx),
                         ))
-                        .when(wall.is_some(), |d| {
+                        .when(wall.is_some() && !self.wallpaper_picking, |d| {
                             d.child(ui::button(
                                 "wall-reset",
                                 "既定",

@@ -398,6 +398,7 @@ pub struct Shell {
     /// 壁紙クロスフェード用の現在/前の画像。
     wall_cur: Option<std::sync::Arc<gpui::RenderImage>>,
     wall_prev: Option<std::sync::Arc<gpui::RenderImage>>,
+    pub(crate) wallpaper_picking: bool,
     /// オーバーレイ入場を最後に開始したか。
     modal_anim_open: bool,
     popup_anim_open: bool,
@@ -744,6 +745,7 @@ impl Shell {
             toast_timer: false,
             wall_cur: None,
             wall_prev: None,
+            wallpaper_picking: false,
             modal_anim_open: false,
             popup_anim_open: false,
             modal_closing: false,

@@ -7,6 +7,7 @@
 use gpui_kit::*;
 use image::{Frame, RgbaImage};
 use std::collections::HashMap;
+use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 struct Blob {
@@ -242,6 +243,33 @@ fn to_render(img: RgbaImage) -> Arc<RenderImage> {
     Arc::new(RenderImage::new(smallvec::smallvec![Frame::new(img)]))
 }
 
+fn load_custom(path: &Path) -> Result<Arc<RenderImage>, String> {
+    let reader = image::ImageReader::open(path)
+        .and_then(image::ImageReader::with_guessed_format)
+        .map_err(|error| error.to_string())?;
+    if !matches!(reader.format(), Some(image::ImageFormat::Png | image::ImageFormat::Jpeg)) {
+        return Err("PNG または JPEG の画像を選んでください".into());
+    }
+    let image = reader.decode().map_err(|error| error.to_string())?;
+    Ok(to_render(image.thumbnail(1920, 1200).into_rgba8()))
+}
+
+fn cache_image(map: &mut HashMap<String, Arc<RenderImage>>, key: String, image: Arc<RenderImage>) {
+    if map.len() > 8 {
+        map.clear();
+    }
+    map.insert(key, image);
+}
+
+/// Decode before saving the selection and refresh the cache if the file was edited in place.
+pub(crate) fn prepare_custom(path: &Path) -> Result<String, String> {
+    let image = load_custom(path)?;
+    let path = path.display().to_string();
+    let mut cache = CACHE.lock().unwrap_or_else(|p| p.into_inner());
+    cache_image(cache.get_or_insert_with(HashMap::new), format!("file:{path}"), image);
+    Ok(path)
+}
+
 /// 今のテーマ系統・明暗・アクセント・ユーザー画像に合う壁紙。
 /// ユーザー画像がある場合はテーマ系統よりそちらを優先する。
 pub fn current(custom: Option<&str>) -> Arc<RenderImage> {
@@ -260,23 +288,15 @@ pub fn current(custom: Option<&str>) -> Arc<RenderImage> {
     if let Some(i) = map.get(&key) {
         return i.clone();
     }
-    let img = custom
-        .and_then(|p| image::open(p).ok())
-        .map(|i| {
-            let i = i.thumbnail(1920, 1200);
-            i.to_rgba8()
-        })
+    let image = custom
+        .and_then(|p| load_custom(Path::new(p)).ok())
         .unwrap_or_else(|| {
-            if graphite {
+            to_render(if graphite {
                 generate_graphite(light, 720, 450)
             } else {
                 generate(light, accent, 720, 450)
-            }
+            })
         });
-    let out = to_render(img);
-    if map.len() > 8 {
-        map.clear();
-    }
-    map.insert(key, out.clone());
-    out
+    cache_image(map, key, image.clone());
+    image
 }
