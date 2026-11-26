@@ -29,3 +29,9 @@ with MIT terms for icons derived from Feather). See `licenses/lucide-LICENSE`.
 The repository documents observed protocol behavior and includes device
 report captures used as test fixtures. Copies of vendor web bundles and
 extracted source files are kept outside the tracked source tree.
+
+The Logitech HID++ driver was written from hardware observations and protocol
+facts. References include [libratbag](https://github.com/libratbag/libratbag)
+(MIT, revision `1aec93b`), [g810-led](https://github.com/MatMoul/g810-led)
+(GPL-3.0, revision `efa3c35`), and the
+[PeriHub G213 protocol notes](https://github.com/hex-dump/perihub/blob/main/docs/protocols/logitech-g213.md).

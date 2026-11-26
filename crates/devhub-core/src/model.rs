@@ -74,6 +74,8 @@ pub enum DriverKind {
     Lamzu,
     /// 未割り当て (検出だけできる)。
     Unsupported,
+    /// Logitech HID++ 2.0 (G304/G305 と G213)。
+    Logitech,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]

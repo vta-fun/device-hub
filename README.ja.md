@@ -56,7 +56,11 @@ Web 設定ツールやベンダーアプリと同時には使わないでくだ�
 | SU66 Max | キーマップ、ライティング、キーごと性能、ポーリング、OS/デバウンス/スリープ、構成、高度キー、マクロ、live travel、校正を検証 |
 | ATK F1 V3 ULTIMATE+ (有線 + ドングル) | FW/電池、DPI/ステージ色、ポーリング、LOD、モーション、デバウンス、スリープ、ボタン、プロファイル、工場リセットを検証 |
 | TP55 / WalkPlay USB DAC | パラメトリック EQ の読み書きを検証 |
+| Logitech G304 / G305 LIGHTSPEED | Windows でレシーバー接続。実機で現在の DPI・ポーリングレート・電池残量を確認 |
+| Logitech G213 Prodigy | Windows で USB 接続。固定色とポーリングレートの読み書きを実機確認。5 ゾーンの色設定と全体エフェクトに対応 |
 | LAMZU MAYA X V2 | プロトコル実装あり。一部未検証/未対応。詳細: [docs/LAMZU_MAYA_X_V2_AUDIT2.md](docs/LAMZU_MAYA_X_V2_AUDIT2.md) |
+
+Logitech の操作範囲と実機での確認内容は [HID++ プロトコルノート](docs/LOGITECH_HIDPP.md) を参照してください。
 
 ## あなたのデバイスを追加しよう
 

@@ -24,6 +24,8 @@
 | HTX Ultra | 33E4:5608, 5617, 5618, 5619 | FF02 / 02 (推定) | Mousefit | www.mouse.fit | 機種表から登録 / 未検証 |
 | ATK F1 V3 ULTIMATE+ | 実機依存 | 16B 中継 | `atk.rs` | ATK HUB | **有線+ドングル実機検証済** (AGENTS.md の現状を参照) |
 | LAMZU MAYA X V2 | 249b/実機依存 | feature report | `lamzu.rs` | LAMZU Aurora | プロトコル実装あり・一部未検証 (LAMZU_MAYA_X_V2_AUDIT2.md) |
+| Logitech G304 / G305 LIGHTSPEED | ドングル 046D:C53F | FF00 / 0002 | `logitech.rs` | G HUB | DPI・ポーリング・電池を実機確認 ([HID++ ノート](LOGITECH_HIDPP.md)) |
+| Logitech G213 Prodigy | 046D:C336 | FF43 / 0602 | `logitech.rs` | G HUB | 固定色とポーリングを実機確認 ([HID++ ノート](LOGITECH_HIDPP.md)) |
 
 **接続方式でプロトコルが変わる点に注意**: mouse.fit の新プロトコル (64B feature report) は
 有線機種専用 — 8K ドングルは Windows の feature report を一切持たず、ドングル経由は

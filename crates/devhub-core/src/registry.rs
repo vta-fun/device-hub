@@ -58,6 +58,33 @@ const fn mf(
 /// `PIDWired` / `PIDWireless` / `PIDWireless4K8K` から。usage_page/usage は
 /// HTS Plus Pro 実機 (0xFF02 / 0x02) と同じと仮定 — **他機種は実機で要確認**。
 pub const KNOWN: &[KnownDevice] = &[
+    // Logitech: Windows の HID++ long report コレクションだけを開く。
+    KnownDevice {
+        vid: 0x046D,
+        pid: 0xC53F,
+        usage_page: Some(0xFF00),
+        usage: Some(0x0002),
+        kind: DeviceKind::Mouse,
+        vendor: "Logitech",
+        model: "g304-g305",
+        name: "G304 / G305 LIGHTSPEED",
+        transport: Transport::Wireless24G,
+        driver: DriverKind::Logitech,
+        verified: true,
+    },
+    KnownDevice {
+        vid: 0x046D,
+        pid: 0xC336,
+        usage_page: Some(0xFF43),
+        usage: Some(0x0602),
+        kind: DeviceKind::Keyboard,
+        vendor: "Logitech",
+        model: "g213",
+        name: "G213 Prodigy",
+        transport: Transport::Wired,
+        driver: DriverKind::Logitech,
+        verified: true,
+    },
     // ---------------------------------------------------------------- キーボード
     KnownDevice {
         vid: 0x1CA6,

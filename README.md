@@ -56,7 +56,11 @@ No browser configurator or vendor application should be open at the same time: H
 | SU66 Max | Verified: keymap, lighting, per-key performance, polling, OS/debounce/sleep, configurations, advanced keys, macros, live travel, calibration |
 | ATK F1 V3 ULTIMATE+ — wired and dongle | Verified: firmware/battery, DPI/stage colors, polling, LOD, motion options, debounce, sleep, button keys, profiles, factory reset |
 | TP55 / WalkPlay USB DAC | Verified: parametric EQ read/write |
+| Logitech G304 / G305 LIGHTSPEED | Windows receiver support. Verified with a G304/G305-family mouse: current DPI, polling rate and battery |
+| Logitech G213 Prodigy | Windows USB support. Verified: fixed RGB color and polling rate. Five RGB zones and whole-keyboard effects are available |
 | LAMZU MAYA X V2 | Protocol implementation present; see [docs/LAMZU_MAYA_X_V2_AUDIT2.md](docs/LAMZU_MAYA_X_V2_AUDIT2.md). Some functions remain unverified or unsupported |
+
+For Logitech controls, verification and limitations, see [the HID++ protocol notes](docs/LOGITECH_HIDPP.md).
 
 Unsupported or partially supported devices may appear in demo/home lists; that does not mean every setting is verified.
 
